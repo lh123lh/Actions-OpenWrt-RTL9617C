@@ -5,7 +5,7 @@
 #   !name               → 必须**不**启用（防撞车）
 #   # 开头 / 空行        → 忽略
 #
-# RTL9617C 全套原生 PON/PE/QoS-v2 + frpc + zerotier + homeproxy + gecoosac(集客AC)
+# RTL9617C 全套原生 PON/PE/QoS-v2 + homeproxy + gecoosac(集客AC)
 
 # ---------------------------------------------------------------
 # RTL9617C 原生 PON / PE 协处理器 / QoS-v2 硬件流控与 DPI
@@ -20,10 +20,6 @@ luci-app-rtl9617c-pe
 
 # ---------------------------------------------------------------
 # for-zhangbin 插件组合
-luci-app-frpc
-frpc
-luci-app-zerotier
-zerotier
 luci-app-homeproxy
 sing-box-tiny
 
@@ -41,9 +37,7 @@ kmod-nft-tproxy
 kmod-wireguard
 kmod-tcp-bbr
 
-# 防撞车：不启用 tailscale、完整版 sing-box、Airoha 平台包及与 qos-v2 互斥的 qos v1
-!tailscale
-!luci-app-tailscale-community
+# 防撞车：不启用 完整版 sing-box、Airoha 平台包及与 qos-v2 互斥的 qos v1
 !sing-box
 !luci-app-airoha-npu
 !luci-app-rtl9617c-qos
@@ -69,8 +63,6 @@ ucode-mod-lua
 dnsmasq-full
 dnsmasq_full_ipset
 ip-full
-luci-i18n-frpc-zh-cn
-luci-i18n-zerotier-zh-cn
 luci-i18n-homeproxy-zh-cn
 luci-app-upnp
 luci-i18n-upnp-zh-cn
@@ -163,8 +155,3 @@ rtl9617c-fxs-h248
 pkg-installer-apk
 pkg-installer
 luci-app-pkg-installer
-
-# ---------------------------------------------------------------
-# Squishy Bird 小游戏（dhxdltx/luci-app-squishybird，src-link feed: squishybird）
-# ---------------------------------------------------------------
-luci-app-squishybird
